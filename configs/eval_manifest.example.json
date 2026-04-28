@@ -1,0 +1,44 @@
+{
+  "project": "depth-anything-research",
+  "version": "0.1.0",
+  "model_family": {
+    "primary": "Depth Anything V2",
+    "upstream_repository": "https://github.com/DepthAnything/Depth-Anything-V2",
+    "paper": "https://arxiv.org/abs/2406.09414"
+  },
+  "evaluations": [
+    {
+      "id": "relative_indoor_001",
+      "input_type": "image",
+      "path": "images/indoor_001.jpg",
+      "bucket": "indoor",
+      "target_depth_type": "relative",
+      "encoder": "vitl",
+      "notes": "Indoor room scene for relative depth structure."
+    },
+    {
+      "id": "metric_outdoor_001",
+      "input_type": "image",
+      "path": "images/outdoor_001.jpg",
+      "bucket": "outdoor",
+      "target_depth_type": "metric",
+      "encoder": "vitb",
+      "notes": "Outdoor scene for metric-depth extension comparison."
+    },
+    {
+      "id": "video_001",
+      "input_type": "video",
+      "path": "videos/walkthrough_001.mp4",
+      "bucket": "video",
+      "target_depth_type": "relative-video",
+      "encoder": "vitl",
+      "notes": "Short video for temporal stability checks."
+    }
+  ],
+  "outputs": {
+    "depth_dir": "outputs/depth",
+    "preview_dir": "outputs/previews",
+    "metadata_path": "outputs/metadata.json"
+  }
+}
+
